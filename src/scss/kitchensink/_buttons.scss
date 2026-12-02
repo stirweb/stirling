@@ -61,7 +61,7 @@ button:focus {
     color: $white;
   }
 
-  &:after {
+  &::after {
     content: var(--icon-arrow-right-circle);
     width: 24px;
     height: 24px;
@@ -70,6 +70,13 @@ button:focus {
     top: calc(50% - 12px);
     display: inline-block;
     color: #ffff;
+  }
+  
+  &[aria-expanded="false"]::after {
+    content: var(--icon-plus);
+  }
+  &[aria-expanded="true"]::after {
+    content: var(--icon-minus);
   }
 
   &::after {
