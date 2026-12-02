@@ -51,8 +51,10 @@ button:focus {
   border-radius: 40px;
   transition: all 0.2s ease-out;
 
-  &:hover {
+  &:hover,
+  &[aria-expanded="true"] {
     background-color: $white;
+    background-position: top;
     border: var(--button-border-width) solid $heritage-green;
     color: $black;
   }
@@ -70,6 +72,7 @@ button:focus {
     top: calc(50% - 12px);
     display: inline-block;
     color: #ffff;
+    filter: brightness(0) invert(1);
   }
   
   &[aria-expanded="false"]::after {
@@ -79,17 +82,9 @@ button:focus {
     content: var(--icon-minus);
   }
 
-  &::after {
-    filter: brightness(0) invert(1);
-  }
-
-  &:hover::after {
+  &:hover::after,
+  &[aria-expanded="true"]::after {
     filter: brightness(0);
-  }
-
-  &:hover {
-    background-position: top;
-    color: $black;
   }
 
   &.hollow {
