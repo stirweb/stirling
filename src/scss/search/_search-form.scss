@@ -58,13 +58,15 @@
   justify-content: center;
   max-height: 689px;
 
-  [data-search-suggest] {
-    top: 64px;
-  }
-
   &.has-promobar {
     justify-content: end;
     margin-bottom: 5rem;
+  }
+  
+  &:not(.has-promobar) {
+    [data-search-suggest] {
+      top: 64px;
+    }
   }
 
   button {
@@ -151,7 +153,7 @@
   .u-hero-search {
     height: 24rem;
 
-    [data-search-suggest] {
+    &:not(.has-promobar) [data-search-suggest] {
       top: 32px;
     }
   }
